@@ -1,0 +1,65 @@
+local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Xoá GUI cũ nếu có
+local old = playerGui:FindFirstChild("DupeGUI")
+if old then old:Destroy() end
+
+-- Tạo GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "DupeGUI"
+screenGui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 220, 0, 100)
+frame.Position = UDim2.new(0.7, 0, 0.2, 0)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.Parent = screenGui
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -10, 0, 30)
+title.Position = UDim2.new(0, 5, 0, 5)
+title.BackgroundTransparency = 1
+title.Text = "Dupe GUI - by quoclinh"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 14
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = frame
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(1, -20, 0, 40)
+button.Position = UDim2.new(0, 10, 0, 45)
+button.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+button.Text = "Dupe"
+button.Font = Enum.Font.GothamBold
+button.TextSize = 18
+button.TextColor3 = Color3.fromRGB(255,255,255)
+button.Parent = frame
+Instance.new("UICorner", button).CornerRadius = UDim.new(0, 8)
+
+-- Hàm dupe
+local function dupeTool()
+    local char = player.Character or player.CharacterAdded:Wait()
+    local tool = char:FindFirstChildOfClass("Tool")
+    if tool then
+        local clone = tool:Clone()
+        clone.Parent = player.Backpack -- cho vào túi đồ
+        StarterGui:SetCore("SendNotification", {
+            Title = "Quoclinh Notification ",
+            Text = 'Dupe "'..tool.Name..'" thành công!',
+            Duration = 3
+        })
+    else
+        StarterGui:SetCore("SendNotification", {
+            Title = "Quoclinh Notification ",
+            Text = "không phát hiện item!",
+            Duration = 3
+        })
+    end
+end
+
+button.MouseButton1Click:Connect(dupeTool)
